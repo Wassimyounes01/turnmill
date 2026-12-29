@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 432" width="1280" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">Turnmill</title>
+  <desc id="desc">Local context compression for Hermes. A paper turbine in jade, blue and gold surrounds a small bright center.</desc>
+  <defs>
+    <radialGradient id="bg" cx=".74" cy=".47" r=".86">
+      <stop stop-color="#16313f"/><stop offset=".65" stop-color="#081923"/><stop offset="1" stop-color="#07131d"/>
+    </radialGradient>
+    <linearGradient id="rise" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#1b615e"/><stop offset=".5" stop-color="#4dbba5"/><stop offset="1" stop-color="#c9ffe7"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#233955"/><stop offset=".57" stop-color="#5181d2"/><stop offset="1" stop-color="#badaa9"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#784336"/><stop offset=".62" stop-color="#ef9555"/><stop offset="1" stop-color="#ffdf9a"/>
+    </linearGradient>
+    <pattern id="dot" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1" fill="#9ac8d2" opacity=".19"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1280" height="432" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+  <rect width="1280" height="432" fill="url(#bg)"/>
+  <rect x="677" width="603" height="432" fill="url(#dot)"/>
+  <g fill="none" stroke="#88bbb9" stroke-opacity=".18">
+    <path d="M568 216H1280M968 0V432"/>
+    <circle cx="968" cy="216" r="266"/>
+    <circle cx="968" cy="216" r="191" stroke-dasharray="1 6"/>
+  </g>
+  <g transform="translate(968 216)" stroke="#a6c6c6" stroke-width="1.3" opacity=".56">
+    <path transform="rotate(0)" d="M0 -196v14"/>
+    <path transform="rotate(30)" d="M0 -196v8"/>
+    <path transform="rotate(60)" d="M0 -196v8"/>
+    <path transform="rotate(90)" d="M0 -196v14"/>
+    <path transform="rotate(120)" d="M0 -196v8"/>
+    <path transform="rotate(150)" d="M0 -196v8"/>
+    <path transform="rotate(180)" d="M0 -196v14"/>
+    <path transform="rotate(210)" d="M0 -196v8"/>
+    <path transform="rotate(240)" d="M0 -196v8"/>
+    <path transform="rotate(270)" d="M0 -196v14"/>
+    <path transform="rotate(300)" d="M0 -196v8"/>
+    <path transform="rotate(330)" d="M0 -196v8"/>
+  </g>
+  <g transform="translate(968 216) scale(.77) rotate(-28)">
+      <path transform="rotate(0) scale(1.062 0.937)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(10) scale(1.050 0.919)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(20) scale(1.015 0.899)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(30) scale(0.962 0.878)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(40) scale(0.897 0.857)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(50) scale(0.827 0.837)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(60) scale(0.762 0.817)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(70) scale(0.709 0.799)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(80) scale(0.674 0.784)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(90) scale(0.662 0.771)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(100) scale(0.674 0.760)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(110) scale(0.709 0.754)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#rise)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(120) scale(0.762 0.750)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(130) scale(0.827 0.751)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(140) scale(0.897 0.755)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(150) scale(0.962 0.762)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(160) scale(1.015 0.773)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(170) scale(1.050 0.787)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(180) scale(1.062 0.803)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(190) scale(1.050 0.821)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(200) scale(1.015 0.841)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(210) scale(0.962 0.862)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(220) scale(0.897 0.883)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(230) scale(0.827 0.903)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#flow)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(240) scale(0.762 0.923)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(250) scale(0.709 0.941)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(260) scale(0.674 0.956)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(270) scale(0.662 0.969)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(280) scale(0.674 0.980)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(290) scale(0.709 0.986)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(300) scale(0.762 0.990)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(310) scale(0.827 0.989)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(320) scale(0.897 0.985)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(330) scale(0.962 0.978)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(340) scale(1.015 0.967)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+      <path transform="rotate(350) scale(1.050 0.953)" d="M 18 -30 C 62 -119 140 -177 206 -147 L 201 -115 C 129 -126 83 -45 36 -13 Z" fill="url(#gold)" stroke="#08151e" stroke-width="1.65"/>
+    <circle r="36" fill="#0a1922" stroke="#78b6a9" stroke-width="2"/>
+    <path d="M0 -23 C3 -8 8 -3 23 0 C8 3 3 8 0 23 C-3 8 -8 3 -23 0 C-8 -3 -3 -8 0 -23" fill="#f7ead8"/>
+  </g>
+  <g transform="translate(70 74)">
+    <g fill="none" stroke="#87e8cb" stroke-width="4" stroke-linecap="round">
+      <path d="M0 0H31 M6 9H25 M12 18H19"/>
+    </g>
+    <text x="53" y="15" fill="#98dbc9" font-family="Consolas,monospace" font-size="20" letter-spacing="4.5">HERMES AGENT</text>
+    <text x="-6" y="142" fill="#f2f4e9" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="118" letter-spacing="-5">Turnmill</text>
+    <text x="0" y="208" fill="#d0e0e5" font-family="Segoe UI,Arial,sans-serif" font-size="35" letter-spacing="-.5">Local context compression</text>
+    <g stroke="#32515b"><path d="M0 246H504"/></g>
+    <g font-family="Consolas,monospace" font-size="19" fill="#c1d8db">
+      <text x="0" y="288">CPU selection</text>
+      <circle cx="175" cy="282" r="3" fill="#ffbc73"/>
+      <text x="197" y="288">Native archive</text>
+      <circle cx="383" cy="282" r="3" fill="#ffbc73"/>
+      <text x="403" y="288">Local recall</text>
+    </g>
+  </g>
+  </g>
+</svg>
