@@ -1,48 +1,47 @@
 ![Turnmill — local context compression for Hermes Agent](assets/turnmill.svg)
 
-<p align="center">
-  <a href="docs/REPRODUCE.md"><b>Run the experiment</b></a> &nbsp; · &nbsp;
-  <a href="docs/MEASUREMENTS.md"><b>Measurement guide</b></a> &nbsp; · &nbsp;
-  <a href="docs/ARCHITECTURE.md"><b>Inspect the engine</b></a> &nbsp; · &nbsp;
-  <a href="SECURITY.md"><b>Trust boundaries</b></a>
-</p>
+# Turnmill
 
-# Keep the answer close. Keep the source intact.
+**Choose earlier evidence for the question the user just asked.** When a long Hermes conversation reaches its summary threshold, Turnmill selects relevant history on the CPU and keeps the original messages in the Hermes archive. An eligible turn skips one model call.
 
-Turnmill helps a local Hermes Agent continue a long conversation when the next turn would trigger a summary. It reads the new question, selects earlier evidence on the CPU and leaves the original messages in the Hermes archive. An eligible turn skips one model call.
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Install](#install-into-a-new-profile) · [Experiments](docs/REPRODUCE.md) · [Safety](SECURITY.md)
 
-A small change of subject can make a different part of the conversation essential. Ask about a shipping order and the receipt matters. Ask who approved the change and the correction matters. Turnmill waits for the actual question before choosing what the model sees.
+## Quick start
 
-> **Experimental · v0.1.0**  
-> Built for one [pinned Hermes Agent revision](https://github.com/NousResearch/hermes-agent/tree/4f19896848cf7d09d934ec99c12f1c2e6c7de6ec), a local OpenAI-compatible endpoint and a 98,304-token profile. Try a disposable profile first. An extract can omit facts, and archive retrieval can add a turn.
-
-## Try the selector
-
-From the checkout with Python 3.12 or later, run the following offline demo. It needs only the standard library.
+Run the selector offline with **Python 3.12+** from the checkout. The demo needs only the standard library. It uses synthetic messages and leaves your Hermes profile alone.
 
 ```sh
 python -B -m turnmill demo
-python -B -m unittest discover -s tests
 ```
 
-The demo builds **194 messages** from a seed and checks eight requested values across the protected user text, selected evidence and recent turns. It also checks that the original messages are unchanged. A passing demo means the values are present. The [model experiment](docs/REPRODUCE.md#compare-three-answers) grades the answers separately.
+The default example uses seed `7351`. It checks that all eight requested values appear in the selected evidence, protected user text and recent turns, then confirms the original messages are unchanged.
 
-To install the packaged CLI in a dedicated Python environment, run `python -m pip install .` and then `turnmill demo`. This step installs the command only. The Hermes extension requires a separate manual step.
+| Original history | Selected view | Requested values | Source changed |
+| --- | --- | --- | --- |
+| 194 messages · 307,964 characters | **72,731 characters** | **8 of 8 present** | No |
 
-## What happens at a context boundary
+These are character counts from one synthetic example. Finding the requested values does not establish that a model will answer correctly. The [three-answer experiment](docs/REPRODUCE.md#compare-three-answers) grades model answers separately.
+
+Run `python -B -m unittest discover -s tests` for the offline suite. To install just the command in a dedicated Python environment, use `python -m pip install .` and run `turnmill demo`. Enabling the Hermes extension takes a separate step.
+
+## How it works
+
+Imagine a shipping address changes halfway through a long conversation. **“Where should it go?”** calls for the corrected address. **“Who approved the change?”** calls for the approval message. Turnmill waits for the new question before choosing what to include.
 
 | Earlier history | What reaches the next model call |
 | --- | --- |
-| A long discussion with a correction | Complete, ordered excerpts with durable row numbers and native user quotes |
-| A long sequence of jobs for one user | A map of the calls and results, with likely matches and exact recovery instructions when archive search is available |
-| Repeated lines in a successful terminal result | An optional reversible representation with line counts and preserved numbering |
-| Unsupported input, an uncertain source or an unavailable extension | The native Hermes path, or cancellation if the source changed during verification |
+| **A correction** in a long discussion | Ordered excerpts with stable row numbers and original user quotes |
+| **A series of tool calls** for one user | A map of calls and results, likely matches and exact recovery instructions when archive search is available |
+| **Repeated terminal lines** in a successful result | An optional reversible representation with line counts and preserved numbering |
+| **Unsupported input**, an uncertain source or an unavailable extension | The native Hermes path, or cancellation if the source changed during verification |
 
-**No weights, database migration, background inference or external embedding service.** Original archive retention still depends on your Hermes settings. The optional line codec has stricter compatibility requirements. Leave it off for the first trial.
+The selector requires **no model weights, database migration, background inference or external embedding service**. Archive retention depends on your Hermes settings. An extract can miss facts, and retrieving omitted messages may add a turn.
 
 ## Install into a new profile
 
-Use the Python environment that normally runs the pinned Hermes checkout. Replace the example paths and endpoint with local values. The installer creates configuration only in an empty directory. Keep the trial profile outside the checkout.
+> **Experimental · v0.1.0** — The integration targets one [pinned Hermes Agent revision](https://github.com/NousResearch/hermes-agent/tree/4f19896848cf7d09d934ec99c12f1c2e6c7de6ec), a local OpenAI-compatible endpoint and a 98,304-token profile. Start with an empty, disposable profile. Stop if the source check fails.
+
+Read the [setup and rollback guide](docs/REPRODUCE.md#install-and-undo) and [trust boundaries](SECURITY.md) first. Use the Python environment for the pinned Hermes checkout. Replace the example paths, model ID and endpoint with your local values. Keep the new profile outside the checkout.
 
 ```sh
 python -B -m turnmill check --source ./hermes-agent
@@ -51,14 +50,14 @@ python -B -m turnmill install --source ./hermes-agent --home ../trial-profile --
 python -B -m turnmill verify --home ../trial-profile
 ```
 
-Point a new Hermes process at that profile using `HERMES_HOME`. The installer never launches a server or changes the running agent. Read [the setup and rollback guide](docs/REPRODUCE.md) before enabling it. A source mismatch means that release is unsupported.
+The installer creates configuration only in an empty directory. It never launches a server or changes the running agent. Point a new Hermes process at the trial profile with `HERMES_HOME`. **Verify runtime activation** using the [isolated integration check](docs/REPRODUCE.md#check-the-host). The optional [line codec](docs/REPRODUCE.md#optional-line-codec) has stricter compatibility requirements. Leave it off for the first trial.
 
 ## Explore the project
 
 | Goal | Start here |
 | --- | --- |
 | Follow one answer from history to archive | [Architecture](docs/ARCHITECTURE.md) |
-| Check performance and known misses | [Measurements](docs/MEASUREMENTS.md) |
+| Separate selection time from model latency | [Measurement guide](docs/MEASUREMENTS.md) |
 | Evaluate a new model or machine | [Experiment brief](docs/PLAYBOOK.md) |
 | Read the ranking and recovery code | [Selector](turnmill/extract.py) · [Tool directory](turnmill/directory.py) · [Hermes adapter](turnmill/adapter.py) |
 | Test deterministic decoding separately | [Sampler comparison](turnmill/decode.py) |
