@@ -6,6 +6,18 @@
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Install](#install-into-a-new-profile) · [Experiments](docs/REPRODUCE.md) · [Safety](SECURITY.md)
 
+## Which part of a long chat matters right now?
+
+A launch conversation contains a first date, a correction and a later sign-off. Asking “When do we launch?” needs the correction. Asking “Who approved the new date?” needs the sign-off. Turnmill can select different passages from the same history for each question.
+
+- **Recover a decision** — Keep direct user wording available when a later summary leaves out an exception.
+- **Investigate a tool result** — Use the map of earlier calls and results to locate relevant output. Go back to the archived message when an exact line matters.
+
+> [!TIP]
+> Try `python -B -m turnmill demo` on Python 3.12 or newer. Compare the selected text size with the number of requested values it retained.
+
+The offline demo measures retrieval on synthetic messages. It cannot guarantee a correct model answer. Check the supported Hermes release before installing.
+
 ## Quick start
 
 Run the selector offline with **Python 3.12+** from the checkout. The demo needs only the standard library. It uses synthetic messages and leaves your Hermes profile alone.
