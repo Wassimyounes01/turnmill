@@ -18,6 +18,18 @@ A launch conversation contains a first date, a correction and a later sign-off. 
 
 The offline demo measures retrieval on synthetic messages. It cannot guarantee a correct model answer. Check the supported Hermes release before installing.
 
+## Find the audio settings from an earlier editing session
+
+A running chat summary may remember that a podcast is ready but omit which sample rate the editor chose. Pasting every export log back into chat also brings along unrelated sessions.
+
+**Worked example** — Use an archived discussion with a 48 kHz master and a 44.1 kHz preview. Ask “Which sample rate did we use for the preview?” Then ask about the master. Inspect the selected excerpts for each question. The target evidence pairs the preview with 44.1 kHz and the master with 48 kHz.
+
+**What you gain** — Compare the relevant original rows against each selection before relying on a generated answer. If a selection drops the distinction, retrieve the archived passage.
+
+**When to keep it simple** — Use the original two lines directly when you already know where they are. Selection can miss a fact.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## Quick start
 
 Run the selector offline with **Python 3.12+** from the checkout. The demo needs only the standard library. It uses synthetic messages and leaves your Hermes profile alone.
